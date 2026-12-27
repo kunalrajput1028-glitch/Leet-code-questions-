@@ -1,0 +1,22 @@
+Optimal Approach 
+-->  we travese the array then all the none zero no. are swap to zeros and we get our output...
+Code
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int n = nums.length;
+        int j = 0;
+
+        for(int i =0; i<n; i++){
+            if (nums[i]!=0){
+                if (i != j){
+                    int temp = nums[i];
+                    nums[i] = nums[j];
+                    nums[j] = temp;
+                }
+                j++;
+            }
+        }
+    }
+}
+Time Complexity - O(n)
+Space Complexity - O(1)
