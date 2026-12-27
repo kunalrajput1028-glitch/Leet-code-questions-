@@ -1,5 +1,9 @@
 Optimal Approach 
 -->  we travese the array then all the none zero no. are swap to zeros and we get our output...
+
+Time Complexity - O(n)
+Space Complexity - O(1)
+
 Code
 class Solution {
     public void moveZeroes(int[] nums) {
@@ -18,5 +22,4 @@ class Solution {
         }
     }
 }
-Time Complexity - O(n)
-Space Complexity - O(1)
+
