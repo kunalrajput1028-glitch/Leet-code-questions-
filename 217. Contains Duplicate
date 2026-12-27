@@ -1,0 +1,55 @@
+Brute Force 
+--> we comapre every element with all the other element with each other....
+Code
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        for(int i =0; i<n; i++) {
+            for(int j=i+1; j<n; j++){
+                if(nums[i] == nums[i+1]) {
+                return true;
+            }
+        }
+    }
+      return false;
+    }
+}
+Time - O(N^2)
+Space - o(1)
+
+Better 
+--> we sort the array first then comapre it (Index 1 to 0 and so on like i to i-1)
+Code 
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        Arrays.Sort(nums);
+        for(int i =1; i<n; i++) {
+            if(nums[i]==nums[i-1]) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+Time - O(nlogn)
+Space - O(1)
+
+Optimal 
+--> in this we use hashset (hashset only take unique value in them) so we make a hash set and if there is any element which can't entre the hashset then return 
+true otherwise false 
+Code 
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        Set<Integer> hashset = new HashSet<>();
+        for(int i =0; i<n; i++) {
+            if(!hashset.add(nums[i])) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+Time - O(N)
+Space - O(N)
