@@ -1,0 +1,15 @@
+Optimal Approch 
+--> we make a new temp array of 2n length then we traverse it and put the value from the og array from it...
+Code
+class Solution {
+    public int[] getConcatenation(int[] nums) {
+        int n = nums.length;
+        int [] arr = new int[2*n];
+
+        for(int i = 0; i<n; i++) {
+            arr[i] = nums[i];
+            arr[i+n] = nums[i];
+        }
+        return arr;
+    }
+}
