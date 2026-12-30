@@ -1,0 +1,47 @@
+Better Approach 
+--> we make a nesteed loop and make a variable product=1 and then where i != j we do product = product * nums[j] then add it in an ans array and return that array...
+Code 
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int [] arr = new int[n];
+
+        for (int i =0; i<n; i++) {
+            int product = 1;
+            for (int j =0; j<n; j++) {
+                if (i != j) {
+                    product = product * nums[j];
+                }
+            }
+            arr[i] = product;
+        }
+        return arr;
+    }
+}
+
+Optimal Approach 
+--> we make 3 araay prefix, suffix, ans we fill the prefix and suffix and then multiply it and fill the ans array....
+Code 
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int [] ans = new int[n];
+        int [] pre = new int[n];
+        int [] suff = new int[n];
+
+        pre[0] = 1;
+        for (int i =1; i<n; i++) {
+            pre[i] = pre[i-1] * nums[i-1];
+        }
+
+        suff[n-1] = 1;
+        for (int i =n-2; i>=0; i--) {
+            suff[i] = suff[i+1] * nums[i+1];
+        }
+
+        for (int i =0; i<n; i++) {
+            ans[i] = pre[i] * suff[i];
+        }
+        return ans;
+    }
+}
