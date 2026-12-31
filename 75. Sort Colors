@@ -31,3 +31,33 @@ class Solution {
     }
 }
 
+Optimal Approach (Using Dutch National Flag Algorithm)
+--> we make 2 variable start=0 middle=0 end=n-1 and then we put the while loop (middle <= end) then there are the if conditions by which we sort the array as per our 
+requrement....
+Code
+class Solution {
+    public void sortColors(int[] nums) {
+        int start = 0;
+        int middle = 0;
+        int end = nums.length-1;
+
+        while(middle <= end) {
+            if (nums[middle] == 0) {
+                int temp = nums[middle];
+                nums[middle] = nums[start];
+                nums[start] = temp;
+                start++;
+                middle++;
+            }
+            else if (nums[middle] == 1) {
+                middle++;
+            }
+            else {
+                int temp = nums[middle];
+                nums[middle] = nums[end];
+                nums[end] = temp;
+                end--;
+            }
+        }
+    }
+}
