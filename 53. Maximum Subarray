@@ -16,3 +16,26 @@ class Solution {
         return maxsum;
     }
 }
+
+Optimal Approach
+--> we make 2 variable maxsum = Interger.MIN_VALUE and sum =0 and then we use a for loop and add every sum with the condition that if(sum>maxsum) then maxsum = sum 
+and if(sum<0) then sum =0 and after the full traversel of the loop return maxsum....
+Code
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int n = nums.length;
+        int maxsum = Integer.MIN_VALUE;
+        int sum =0; 
+
+        for (int i =0; i<n; i++) {
+            sum = sum + nums[i];
+            if (sum > maxsum) {
+                maxsum = sum;
+            } 
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+        return maxsum;
+    }
+}
